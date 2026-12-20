@@ -1,0 +1,21 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>3D Site</title>
+<style>body{margin:0;overflow:hidden;background:#061033}canvas{display:block}</style></head><body>
+<script type=module>
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js'
+const s=new T.Scene(),c=new T.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);c.position.z=5
+const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setSize(innerWidth,innerHeight)
+r.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(r.domElement)
+const m=new T.MeshStandardMaterial({color:0x2563eb,metalness:.6,roughness:.25})
+const g=new T.Mesh(new T.BoxGeometry(1.6,1.6,1.6),m);s.add(g)
+const e=new T.LineSegments(new T.EdgesGeometry(g.geometry),new T.LineBasicMaterial({color:0xbfdbfe}));g.add(e)
+const p=new T.PointLight(0x60a5fa,60);p.position.set(3,3,4);s.add(p,new T.AmbientLight(0x6688ff,.6))
+const N=600,a=new Float32Array(N*3).map(()=>(Math.random()-.5)*14)
+const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(a,3))
+const pt=new T.Points(pg,new T.PointsMaterial({color:0x93c5fd,size:.03}));s.add(pt)
+addEventListener("resize",()=>{c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)})
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches
+r.setAnimationLoop(t=>{if(!rm){g.rotation.x=t/4000;g.rotation.y=t/3000;pt.rotation.y=t/20000}r.render(s,c)})
+</script>
+<h1 style="position:fixed;top:20px;left:0;right:0;text-align:center;color:#bfdbfe;font:700 20px system-ui">MY 3D WEBSITE</h1>
+</body></html>
