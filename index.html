@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><title>3D Site</title>
-<style>body{margin:0;overflow:hidden;background:#061033}canvas{display:block}</style></head><body>
+<style>body{margin:0;overflow:hidden;background:radial-gradient(#13307a,#02061a)}canvas{display:block}p{position:fixed;bottom:30px;left:0;right:0;text-align:center;color:#93c5fd;font:16px system-ui}</style></head><body>
 <script type=module>
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js'
 const s=new T.Scene(),c=new T.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);c.position.z=5
@@ -17,5 +17,5 @@ addEventListener("resize",()=>{c.aspect=innerWidth/innerHeight;c.updateProjectio
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches
 r.setAnimationLoop(t=>{if(!rm){g.rotation.x=t/4000;g.rotation.y=t/3000;pt.rotation.y=t/20000}r.render(s,c)})
 </script>
-<h1 style="position:fixed;top:20px;left:0;right:0;text-align:center;color:#bfdbfe;font:700 20px system-ui">MY 3D WEBSITE</h1>
+<h1 style="position:fixed;top:20px;left:0;right:0;text-align:center;color:#bfdbfe;font:700 22px system-ui;letter-spacing:4px;text-shadow:0 0 18px #3b82f6">MY 3D WEBSITE</h1><p>Pure HTML + CSS + WebGL</p>
 </body></html>
